@@ -7,6 +7,25 @@
 const CFG = window.APP_CONFIG;
 const ADMIN_SESSION_KEY = "cil02_admin_pin_session";
 
+window.SyncAwan = {
+  show(title = "Menyinkronkan Data...", desc = "Mengambil data terbaru SDN Cililitan 02") {
+    const el = document.getElementById("syncAwanOverlay");
+    if (!el) return;
+    const t = document.getElementById("syncAwanTitle");
+    const d = document.getElementById("syncAwanDesc");
+    if (t) t.textContent = title;
+    if (d) d.textContent = desc;
+    el.setAttribute("aria-busy", "true");
+    el.classList.remove("is-hidden");
+  },
+  hide() {
+    const el = document.getElementById("syncAwanOverlay");
+    if (!el) return;
+    el.setAttribute("aria-busy", "false");
+    el.classList.add("is-hidden");
+  }
+};
+
 let adminPin = sessionStorage.getItem(ADMIN_SESSION_KEY) || "";
 let state = {
   loaded: false,
@@ -126,7 +145,18 @@ async function loadAdminData(notify = false) {
   const btn = document.getElementById("refreshBtn");
   btn.disabled = true;
   btn.textContent = "Memuat...";
-  if (!state.loaded) setBanner("loading", "Memuat data 18 kelas dari Spreadsheet...");
+
+  if (!state.loaded) {
+    window.SyncAwan?.show(
+      "Menyinkronkan Dashboard Perpus...",
+      "Mengambil data terbaru 18 kelas SDN Cililitan 02"
+    );
+  } else if (notify) {
+    window.SyncAwan?.show(
+      "Menyegarkan Data...",
+      "Memperbarui pantauan 18 kelas, buku tamat & bakat"
+    );
+  }
 
   try {
     const res = await fetch(CFG.API_URL + "?t=" + Date.now(), { method: "GET", redirect: "follow" });
@@ -143,6 +173,7 @@ async function loadAdminData(notify = false) {
   } finally {
     btn.disabled = false;
     btn.textContent = "↻ Segarkan";
+    window.SyncAwan?.hide();
   }
 }
 
@@ -405,6 +436,10 @@ async function deleteReport(kelas) {
   const btn = document.getElementById("btnDeleteReport");
   btn.disabled = true;
   btn.textContent = "Menghapus...";
+  window.SyncAwan?.show(
+    "Menghapus Laporan...",
+    `Memperbarui data Kelas ${kelas} di Spreadsheet...`
+  );
 
   try {
     const res = await postToGas({
@@ -421,6 +456,8 @@ async function deleteReport(kelas) {
     alert("Gagal menghapus: " + err.message);
     btn.disabled = false;
     btn.textContent = "🗑 Hapus Laporan Ini";
+  } finally {
+    window.SyncAwan?.hide();
   }
 }
 
