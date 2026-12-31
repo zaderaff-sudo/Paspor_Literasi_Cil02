@@ -7,6 +7,25 @@
 const CFG = window.APP_CONFIG;
 const SESSION_PIN_KEY = "cil02_guru_pin_session";
 
+window.SyncAwan = {
+  show(title = "Menyinkronkan Data...", desc = "Mengambil data terbaru SDN Cililitan 02") {
+    const el = document.getElementById("syncAwanOverlay");
+    if (!el) return;
+    const t = document.getElementById("syncAwanTitle");
+    const d = document.getElementById("syncAwanDesc");
+    if (t) t.textContent = title;
+    if (d) d.textContent = desc;
+    el.setAttribute("aria-busy", "true");
+    el.classList.remove("is-hidden");
+  },
+  hide() {
+    const el = document.getElementById("syncAwanOverlay");
+    if (!el) return;
+    el.setAttribute("aria-busy", "false");
+    el.classList.add("is-hidden");
+  }
+};
+
 const DEFAULT_SVGS = {
   jumat: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   hari: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="17" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/><path d="M3 9h18M8 2v4M16 2v4" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 14.5l2.2 2.2 4.8-4.8" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -151,9 +170,38 @@ async function loadData(notify = false) {
   const btn = document.getElementById("refreshBtn");
   btn.disabled = true;
   btn.textContent = "Memuat...";
+
   if (!appState.loaded) {
-    setBanner("loading", "Menghubungkan ke data 18 kelas SDN Cililitan 02...");
+    window.SyncAwan?.show(
+      "Menyinkronkan Data...",
+      "Mengambil data terbaru 18 kelas SDN Cililitan 02"
+    );
+  } else if (notify) {
+    window.SyncAwan?.show(
+      "Menyegarkan Data...",
+      "Memperbarui status terbaru 18 kelas"
+    );
   }
+
+  try {
+    const res = await fetch(CFG.API_URL + "?t=" + Date.now(), { method: "GET", redirect: "follow" });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || "Gagal membaca spreadsheet.");
+
+    appState = { loaded: true, ...json.data };
+    syncPeriodSelect();
+    renderHome();
+    setBanner(null);
+
+    if (notify) showToast("Data terbaru berhasil dimuat!");
+  } catch (err) {
+    setBanner("error", "Belum bisa tersambung: " + err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "↻ Muat Ulang";
+    window.SyncAwan?.hide();
+  }
+}
 
   try {
     const res = await fetch(CFG.API_URL + "?t=" + Date.now(), { method: "GET", redirect: "follow" });
