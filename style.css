@@ -1368,19 +1368,19 @@ th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: var
 
 .hidden { display: none !important; }
 
-/* TOAST */
+/* TOAST — Ditaruh di ATAS agar tidak pernah ketutupan keyboard HP */
 .toast {
   position: fixed;
-  bottom: 20px;
+  top: 18px;
   left: 50%;
-  transform: translate(-50%, 16px);
+  transform: translate(-50%, -18px);
   background: #0f172a;
   color: #ffffff;
   padding: 12px 18px;
   border-radius: 12px;
   font-size: 14.5px;
   font-weight: 700;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   opacity: 0;
   pointer-events: none;
   transition: all 0.2s;
@@ -1392,6 +1392,24 @@ th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: var
 .toast.show {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+/* PERINGATAN LANGSUNG DI BAWAH KOTAK INPUT */
+.input-error {
+  border-color: var(--red) !important;
+  background: #fef2f2 !important;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.14) !important;
+}
+
+.inline-error {
+  margin-top: 7px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 /* =========================================================
