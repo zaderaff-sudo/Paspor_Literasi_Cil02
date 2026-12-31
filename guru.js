@@ -617,28 +617,56 @@ document.getElementById("repStudentSearch").addEventListener("input", () => {
   updateFinalSummary();
 });
 
+function clearBookError() {
+  document.getElementById("bookStudentSearch")?.classList.remove("input-error");
+  document.getElementById("bookTitleInput")?.classList.remove("input-error");
+  const errEl = document.getElementById("bookInputError");
+  if (errEl) {
+    errEl.textContent = "";
+    errEl.classList.add("hidden");
+  }
+}
+
+document.getElementById("bookTitleInput").addEventListener("input", clearBookError);
+
 function addBookEntry() {
-  const student = document.getElementById("bookStudentSearch").value.trim();
-  const title = document.getElementById("bookTitleInput").value.trim();
+  const studentEl = document.getElementById("bookStudentSearch");
+  const titleEl = document.getElementById("bookTitleInput");
+  const errEl = document.getElementById("bookInputError");
+  const student = studentEl.value.trim();
+  const title = titleEl.value.trim();
+
+  clearBookError();
 
   if (!student) {
+    studentEl.classList.add("input-error");
+    if (errEl) {
+      errEl.textContent = "⚠ Pilih atau ketik nama muridnya dulu ya, Bapak/Ibu.";
+      errEl.classList.remove("hidden");
+    }
     showToast("Pilih atau ketik nama muridnya terlebih dahulu.");
+    studentEl.focus();
     return;
   }
+
   if (!title) {
+    titleEl.classList.add("input-error");
+    if (errEl) {
+      errEl.textContent = "⚠ Judul bukunya belum diisi ya, Bapak/Ibu.";
+      errEl.classList.remove("hidden");
+    }
     showToast("Ketik judul buku yang ditamatkan.");
-    document.getElementById("bookTitleInput").focus();
+    titleEl.focus();
     return;
   }
 
   formDraft.books.push({ student, title });
-  document.getElementById("bookStudentSearch").value = "";
-  document.getElementById("bookTitleInput").value = "";
+  studentEl.value = "";
+  titleEl.value = "";
   renderAddedBooks();
   renderStudentTapGrid("bookStudentGrid", "bookStudentSearch");
   showToast(`✓ ${student} masuk daftar buku tamat!`);
 }
-
 function removeBookEntry(idx) {
   formDraft.books.splice(idx, 1);
   renderAddedBooks();
@@ -701,7 +729,7 @@ function updateFinalSummary() {
 
   document.getElementById("finalSummaryList").innerHTML = `
     <li>• <b>Kelas:</b> ${esc(selectedClass.kelas)} (${esc(selectedClass.wali || "-")})</li>
-    <li>• <b>Hari Baca:</b> ${days.length ? days.join(", ") : "Belum dipilih"} (${days.length} hari) • Rata-rata ${esc(avg)} siswa</li>
+    <li>• <b>Hari Baca:</b> ${days.length ? days.join(", ") : "Belum dipilih"} (${days.length} hari) • Sekitar ${esc(avg)} siswa</li>
     <li>• <b>Foto Bukti:</b> ${hasPhoto ? "✓ Sudah terlampir" : "— Belum melampirkan foto"}</li>
     <li>• <b>Murid Tamat Buku:</b> ${formDraft.books.length} catatan buku</li>
     <li>• <b>Tampil Jumat:</b> ${repName ? `${esc(repName)} (${esc(formDraft.repType || "Tampil")})` : "Belum ada perwakilan minggu ini"}</li>
