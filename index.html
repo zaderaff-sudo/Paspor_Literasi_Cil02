@@ -7,7 +7,48 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<!-- OVERLAY SINKRONISASI: BUKU AWAN -->
+<div id="syncAwanOverlay" class="sync-awan-overlay" role="status" aria-live="polite" aria-busy="true">
+  <div class="sync-awan-bg">
+    <span class="sync-awan-cloud sync-awan-cloud-1"></span>
+    <span class="sync-awan-cloud sync-awan-cloud-2"></span>
+    <span class="sync-awan-cloud sync-awan-cloud-3"></span>
+  </div>
 
+  <div class="sync-awan-card">
+    <div class="sync-awan-stage" aria-hidden="true">
+      <!-- Partikel bintang naik ke awan -->
+      <span class="sync-awan-spark s1">✦</span>
+      <span class="sync-awan-spark s2">★</span>
+      <span class="sync-awan-spark s3">✦</span>
+
+      <!-- Awan penyangga bawah -->
+      <svg class="sync-awan-base" viewBox="0 0 220 90" fill="none">
+        <path d="M44 74H176C193.673 74 208 60.5685 208 44C208 28.4315 195.3 15.65 179.2 14.15C173.4 5.65 163.5 0 152.2 0C141.6 0 132.2 5.05 126.3 12.85C121.6 9.8 115.9 8 109.8 8C95.4 8 83.4 18.2 80.7 31.8C76.7 29.9 72.1 28.8 67.3 28.8C50.7 28.8 37.2 41.2 35.4 57.1C24.8 58.6 16.5 65.4 16.5 74H44Z" fill="#FFFFFF"/>
+      </svg>
+
+      <!-- Buku terbang dengan halaman membalik -->
+      <div class="sync-awan-book">
+        <div class="book-cover-left"></div>
+        <div class="book-cover-right"></div>
+        <div class="book-spine"></div>
+        <div class="book-page page-static-left"></div>
+        <div class="book-page page-static-right"></div>
+        <div class="book-page page-flip p1"></div>
+        <div class="book-page page-flip p2"></div>
+        <div class="book-page page-flip p3"></div>
+      </div>
+    </div>
+
+    <div class="sync-awan-badge">Paspor Literasi Cil02</div>
+    <h2 id="syncAwanTitle" class="sync-awan-title">Menyinkronkan Data...</h2>
+    <p id="syncAwanDesc" class="sync-awan-desc">Mengambil data terbaru 18 kelas SDN Cililitan 02</p>
+
+    <div class="sync-awan-bar">
+      <div class="sync-awan-bar-fill"></div>
+    </div>
+  </div>
+</div>
   <!-- HEADER SEKOLAH -->
   <header class="hero-header">
     <div class="hero-inner">
