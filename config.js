@@ -17,14 +17,12 @@ window.APP_CONFIG = {
   // Nanti kalau logo & ikon dari Canva sudah siap (format .webp / .png),
   // cukup ganti nama filenya di bawah ini!
   ASSETS: {
-    LOGO_SEKOLAH: "assets/logo-sekolah.svg",
-    // Isi dengan path gambar misal "assets/ikon-kamera.webp" jika sudah punya ikon kustom.
-    // Jika dibiarkan kosong (""), otomatis memakai ikon vektor bawaan yang rapi.
-    ICON_JUMAT: "",
-    ICON_HARI: "",
-    ICON_KAMERA: "",
-    ICON_BUKU: "",
-    ICON_PANGGUNG: ""
+    LOGO_SEKOLAH: "assets/logo-sekolah.webp",
+  ICON_JUMAT: "assets/ikon-jumat.webp",
+  ICON_HARI: "assets/ikon-hari.webp",
+  ICON_KAMERA: "assets/ikon-kamera.webp",
+  ICON_BUKU: "assets/ikon-buku.webp",
+  ICON_PANGGUNG: "assets/ikon-panggung.webp"
   },
 
   // Pilihan cepat alasan hari kosong (tinggal tap untuk guru senior)
