@@ -193,13 +193,13 @@
         </div>
 
         <div class="field">
-          <label class="field-label">2. Rata-rata jumlah siswa yang membaca</label>
+          <label class="field-label">2. Perkiraan jumlah siswa yang ikut membaca</label>
           <div class="counter-box">
             <button type="button" class="counter-btn" onclick="stepAvg(-1)">−</button>
             <input type="number" id="fAvgStudents" class="counter-input" min="1" max="50" value="30" />
             <button type="button" class="counter-btn" onclick="stepAvg(1)">+</button>
           </div>
-          <span class="field-hint">Tekan tombol <b>−</b> atau <b>+</b> (atau ketik angkanya langsung).</span>
+          <span class="field-hint">Isi perkiraan saja sesuai kehadiran minggu ini — tekan <b>−</b> atau <b>+</b>.</span>
         </div>
 
         <div class="field">
@@ -264,6 +264,7 @@
               Judul Buku yang Ditamatkan
             </label>
             <input type="text" id="bookTitleInput" class="input-lg" placeholder="Contoh: Si Kancil dan Buaya" />
+            <div id="bookInputError" class="inline-error hidden"></div>
           </div>
 
           <button type="button" class="btn btn-primary btn-full" style="margin-top:12px;" onclick="addBookEntry()">
