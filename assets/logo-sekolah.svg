@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#1D4ED8"/>
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="#2563EB" stroke="#93C5FD" stroke-width="3"/>
+  <!-- Buku Terbuka -->
+  <path d="M26 46C26 41.5817 29.5817 38 34 38H56C60.4183 38 64 41.5817 64 46V92C64 88.6863 61.3137 86 58 86H34C29.5817 86 26 82.4183 26 78V46Z" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M102 46C102 41.5817 98.4183 38 94 38H72C67.5817 38 64 41.5817 64 46V92C64 88.6863 66.6863 86 70 86H94C98.4183 86 102 82.4183 102 78V46Z" fill="#FEF08A" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- Bintang Literasi -->
+  <path d="M64 18L67.6 25.3L75.6 26.5L69.8 32.1L71.2 40L64 36.2L56.8 40L58.2 32.1L52.4 26.5L60.4 25.3L64 18Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+  <text x="64" y="109" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1">CIL 02</text>
+</svg>

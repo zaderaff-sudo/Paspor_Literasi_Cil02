@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paspor Literasi Cil02 — Portal Guru Kelas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER SEKOLAH -->
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="brand-wrap">
+        <img id="appLogo" class="brand-logo" src="assets/logo-sekolah.svg" alt="Logo Sekolah" />
+        <div class="brand-text">
+          <h1 id="appTitle">Paspor Literasi Cil02</h1>
+          <p id="appSubtitle">SDN Cililitan 02 • Laporan Mingguan Guru Kelas</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="period-pill-box">
+          <span>Minggu:</span>
+          <select id="weekSelector">
+            <option value="2027-M1">2027-M1</option>
+          </select>
+        </div>
+        <button class="btn-header" id="refreshBtn" onclick="loadData(true)">↻ Muat Ulang</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BANNER STATUS KONEKSI -->
+    <div id="statusBanner" class="status-banner status-loading">
+      <span id="statusText">Sedang mengambil data kelas...</span>
+      <button id="retryBtn" class="btn btn-sm hidden" onclick="loadData(true)">Coba Lagi</button>
+    </div>
+
+    <!-- =======================================================
+         LAYAR 1: GERBANG PILIH 18 KELAS (BERANDA GURU)
+         ======================================================= -->
+    <section id="viewHome">
+
+      <!-- Bar Progress Gotong Royong + Kapsul Intip Jumat -->
+      <div class="community-card">
+        <div class="progress-top">
+          <span class="progress-title">Semangat Literasi Minggu <span id="homePeriodLabel">2027-M1</span></span>
+          <span class="progress-count" id="progressText">0 dari 18 kelas masuk</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="capsule-row">
+          <span class="capsule-hint">Lampu <b>hijau</b> menandakan laporan kelas sudah masuk.</span>
+          <button type="button" class="btn-capsule-jumat" onclick="openJumatModal()">
+            <span class="icon-slot" id="iconJumatSlot"></span>
+            <span id="jumatBtnText">Intip Panggung Jumat (0 siswa) →</span>
+          </button>
+        </div>
+      </div>
+
+      <h2 class="section-lead">Silakan Sentuh Tombol Kelas Bapak/Ibu</h2>
+      <p class="section-sub">Warna dikelompokkan per tingkat (Kelas 1–6) agar mudah dicari.</p>
+
+      <!-- 18 KARTU KELAS DI-RENDER DI SINI -->
+      <div id="classGroupsContainer"></div>
+
+      <!-- FOOTER TENANG & PINTU TIM PERPUS -->
+      <footer class="page-footer">
+        <div>Paspor Literasi • Tim Perpustakaan SDN Cililitan 02</div>
+        <a href="perpus.html" class="admin-link">🔐 Ruang Kerja Tim Perpus →</a>
+      </footer>
+
+    </section>
+
+    <!-- =======================================================
+         LAYAR 2: RUANG KELAS — WIZARD 3 LANGKAH (LANJUT -> KIRIM)
+         ======================================================= -->
+    <section id="viewWizard" class="wizard-wrap hidden">
+
+      <div class="wizard-topbar">
+        <div class="wizard-class-info">
+          <span class="big-class-pill" id="wizClassCode">3C</span>
+          <div>
+            <div style="font-weight:800;font-size:16px;" id="wizTeacherName">Wali Kelas</div>
+            <div style="font-size:13px;color:var(--muted);">Periode <b id="wizPeriodText">2027-M1</b></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="backToHome()">← Ganti Kelas</button>
+      </div>
+
+      <div id="editNotice" class="edit-notice">
+        Kelas ini sudah mengirim laporan minggu ini. Bapak/Ibu sedang dalam <b>Mode Perbarui Data</b> (aman, tidak akan menjadi data ganda).
+      </div>
+
+      <!-- STEPPER 1 - 2 - 3 -->
+      <div class="stepper">
+        <div class="step-item active" id="stepNav1" onclick="goStep(1)">
+          <span class="step-num">1</span>
+          <span class="step-text">Hari &amp; Foto</span>
+        </div>
+        <div class="step-item" id="stepNav2" onclick="goStep(2)">
+          <span class="step-num">2</span>
+          <span class="step-text">Buku Tamat</span>
+        </div>
+        <div class="step-item" id="stepNav3" onclick="goStep(3)">
+          <span class="step-num">3</span>
+          <span class="step-text">Tampil Jumat</span>
+        </div>
+      </div>
+
+      <!-- LANGKAH 1: HARI BACA & FOTO BUKTI -->
+      <div id="stepPanel1" class="step-card">
+        <div class="step-head">
+          <div class="step-icon-box" id="iconHariSlot"></div>
+          <div>
+            <h2>Langkah 1: Kegiatan Baca &amp; Foto</h2>
+            <p>Sentuh hari yang terlaksana dan unggah 1 foto perwakilan minggu ini.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">1. Hari apa saja kelas membaca minggu ini? (Sentuh untuk memilih)</label>
+          <div class="days-grid">
+            <label class="day-toggle"><input type="checkbox" name="days" value="Sen" checked /><span>Senin</span></label>
+            <label class="day-toggle"><input type="checkbox" name="days" value="Sel" checked /><span>Selasa</span></label>
+            <label class="day-toggle"><input type="checkbox" name="days" value="Rab" checked /><span>Rabu</span></label>
+            <label class="day-toggle"><input type="checkbox" name="days" value="Kam" checked /><span>Kamis</span></label>
+            <label class="day-toggle"><input type="checkbox" name="days" value="Jum" /><span>Jumat</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">2. Rata-rata jumlah siswa yang membaca</label>
+          <div class="counter-box">
+            <button type="button" class="counter-btn" onclick="stepAvg(-1)">−</button>
+            <input type="number" id="fAvgStudents" class="counter-input" min="1" max="50" value="30" />
+            <button type="button" class="counter-btn" onclick="stepAvg(1)">+</button>
+          </div>
+          <span class="field-hint">Tekan tombol <b>−</b> atau <b>+</b> (atau ketik angkanya langsung).</span>
+        </div>
+
+        <div class="field">
+          <label class="field-label">3. Alasan jika ada hari kosong (Opsional — lewati jika penuh)</label>
+          <div class="chip-list" id="quickSkipChips"></div>
+          <input type="text" id="fSkipReason" class="input-lg" placeholder="Atau ketik alasan singkat di sini..." />
+        </div>
+
+        <div class="field">
+          <label class="field-label">4. Foto Bukti Literasi Minggu Ini (1 Foto Saja)</label>
+          <div class="photo-box" onclick="document.getElementById('fPhoto').click()">
+            <div class="photo-icon-big" id="iconKameraSlot"></div>
+            <div style="font-size:15.5px;font-weight:800;color:var(--primary-dark);" id="photoDropText">
+              Sentuh di sini untuk Ambil / Pilih Foto
+            </div>
+            <div style="font-size:13px;color:var(--muted);margin-top:3px;">
+              Foto otomatis diperkecil agar hemat kuota &amp; cepat terkirim.
+            </div>
+            <img id="photoPreview" class="photo-preview" alt="Pratinjau Foto" />
+            <input type="file" id="fPhoto" accept="image/*" class="hidden" />
+          </div>
+          <div id="photoActions" class="hidden" style="margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span id="photoSizeHint" class="field-hint" style="margin:0;"></span>
+            <button type="button" class="btn btn-sm btn-danger-soft" onclick="clearPhoto()">Hapus Foto</button>
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn" onclick="backToHome()">Batal</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(2)">Lanjut: Buku Tamat →</button>
+        </div>
+      </div>
+
+      <!-- LANGKAH 2: MURID TAMAT BUKU (TAP-TAP ATAU KETIK) -->
+      <div id="stepPanel2" class="step-card hidden">
+        <div class="step-head">
+          <div class="step-icon-box" id="iconBukuSlot"></div>
+          <div>
+            <h2>Langkah 2: Murid yang Tamat Buku</h2>
+            <p>Catat murid yang kartunya bertanda <b>Tamat</b> minggu ini (boleh dilewati jika belum ada).</p>
+          </div>
+        </div>
+
+        <!-- Daftar yang sudah ditambahkan -->
+        <div id="addedBooksSection" class="hidden">
+          <label class="field-label" style="margin-bottom:8px;display:block;font-weight:800;">
+            Sudah tercatat (<span id="addedBooksCount">0</span> buku tamat):
+          </label>
+          <div id="addedBooksList" class="added-book-list"></div>
+        </div>
+
+        <!-- Area tambah murid fleksibel -->
+        <div class="student-picker-box">
+          <label class="field-label" style="margin-bottom:6px;display:block;font-weight:800;">
+            Tambah Murid Tamat Buku
+          </label>
+          <input type="text" id="bookStudentSearch" class="input-lg" placeholder="Ketik 2 huruf nama murid, atau sentuh nama di bawah..." />
+          <div class="student-chips-scroll" id="bookStudentGrid"></div>
+
+          <div style="margin-top:12px;">
+            <label class="field-label" style="font-size:14.5px;display:block;font-weight:800;margin-bottom:5px;">
+              Judul Buku yang Ditamatkan
+            </label>
+            <input type="text" id="bookTitleInput" class="input-lg" placeholder="Contoh: Si Kancil dan Buaya" />
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" style="margin-top:12px;" onclick="addBookEntry()">
+            + Masukkan ke Daftar Buku Tamat
+          </button>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn" onclick="goStep(1)">← Kembali</button>
+          <button type="button" class="btn btn-primary" onclick="goStep(3)">Lanjut: Tampil Jumat →</button>
+        </div>
+      </div>
+
+      <!-- LANGKAH 3: PERWAKILAN JUMAT & KIRIM -->
+      <div id="stepPanel3" class="step-card hidden">
+        <div class="step-head">
+          <div class="step-icon-box" id="iconPanggungSlot"></div>
+          <div>
+            <h2>Langkah 3: Perwakilan Tampil Jumat</h2>
+            <p>Daftarkan 1 perwakilan kelas untuk kegiatan kerohanian Jumat (sekaligus Bank Bakat Lomba).</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Apakah ada perwakilan tampil Jumat minggu ini?</label>
+          <div class="rep-choice-row">
+            <button type="button" id="btnRepYes" class="btn" onclick="setHasRep(true)">✓ Ada Perwakilan</button>
+            <button type="button" id="btnRepNo" class="btn" onclick="setHasRep(false)">— Belum Ada Minggu Ini</button>
+          </div>
+        </div>
+
+        <div id="repFormFields" class="hidden">
+          <div class="field">
+            <label class="field-label">1. Pilih atau Ketik Nama Murid Perwakilan</label>
+            <div class="student-picker-box">
+              <input type="text" id="repStudentSearch" class="input-lg" placeholder="Ketik 2 huruf nama murid, atau sentuh di bawah..." />
+              <div class="student-chips-scroll" id="repStudentGrid"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">2. Jenis Penampilan (Sentuh salah satu)</label>
+            <div class="rep-type-grid" id="repTypeGrid"></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">3. Judul Buku / Puisi / Cerita yang Dibawakan</label>
+            <input type="text" id="fRepTitle" class="input-lg" placeholder="Contoh: Kisah Semut dan Merpati" />
+          </div>
+
+          <div class="field">
+            <label class="field-label">4. Radar Bakat Guru (Opsional — sentuh jika menonjol untuk stok lomba)</label>
+            <div class="chip-list" id="talentTagsGrid"></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">5. Catatan Singkat Guru (Opsional)</label>
+            <input type="text" id="fRepNote" class="input-lg" placeholder="Contoh: Suara lantang, cocok dilatih untuk lomba FLS2N" />
+          </div>
+        </div>
+
+        <!-- RINGKASAN SEBELUM KIRIM -->
+        <div class="summary-box">
+          <h4>Ringkasan Laporan Bapak/Ibu:</h4>
+          <ul class="summary-list" id="finalSummaryList"></ul>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn" onclick="goStep(2)">← Kembali</button>
+          <button type="button" id="submitBtn" class="btn btn-success" onclick="submitReport()">
+            ✓ Kirim Laporan Sekarang
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =======================================================
+         LAYAR 3: BERHASIL TERKIRIM
+         ======================================================= -->
+    <section id="viewSuccess" class="hidden">
+      <div class="success-card">
+        <div class="success-check">✓</div>
+        <h2 style="font-size:22px;font-weight:900;margin-bottom:8px;">Alhamdulillah, Laporan Tersimpan!</h2>
+        <p id="successDetailText" style="font-size:15.5px;color:var(--muted);margin-bottom:22px;">
+          Terima kasih Bapak/Ibu, data laporan literasi sudah masuk ke Spreadsheet sekolah.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" class="btn btn-primary btn-full" onclick="backToHome()">
+            Kembali ke Daftar 18 Kelas
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: GERBANG PIN 4 DIGIT GURU -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="pinModalTitle">Masuk Kelas</h3>
+        <button class="close-btn" onclick="closePinModal()">✕</button>
+      </div>
+      <p id="pinModalTeacher" style="font-size:15px;color:var(--muted);margin-bottom:8px;"></p>
+      <label style="font-size:14.5px;font-weight:800;display:block;">Masukkan 4 Digit PIN Guru:</label>
+      <input type="password" id="pinInput" class="pin-input-big" inputmode="numeric" maxlength="6" placeholder="••••" />
+      <div id="pinErrorMsg" style="color:var(--red);font-size:13.5px;font-weight:700;min-height:20px;margin-bottom:8px;"></div>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn" style="flex:0.8;" onclick="togglePinMask()">Lihat PIN</button>
+        <button type="button" id="pinSubmitBtn" class="btn btn-primary" style="flex:1.4;" onclick="confirmClassPin()">Masuk Kelas →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INTIP PANGGUNG JUMAT -->
+  <div class="modal-backdrop" id="jumatModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🎤 Panggung Literasi Jumat (<span id="jumatModalPeriod">2027-M1</span>)</h3>
+        <button class="close-btn" onclick="closeJumatModal()">✕</button>
+      </div>
+      <div id="jumatModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="guru.js"></script>
+</body>
+</html>

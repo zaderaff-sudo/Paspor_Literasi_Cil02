@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Kerja Tim Perpus — Paspor Literasi Cil02</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER TIM PERPUS -->
+  <header class="hero-header">
+    <div class="hero-inner" style="max-width:1100px;">
+      <div class="brand-wrap">
+        <img id="appLogo" class="brand-logo" src="assets/logo-sekolah.svg" alt="Logo Sekolah" />
+        <div class="brand-text">
+          <h1>Ruang Kerja Tim Perpus</h1>
+          <p id="appSubtitle">Pantau 18 Kelas • Pengingat WA • Bank Bakat &amp; Akreditasi</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="period-pill-box">
+          <span>Periode:</span>
+          <select id="weekSelector">
+            <option value="2027-M1">2027-M1</option>
+          </select>
+        </div>
+        <button class="btn-header" id="refreshBtn" onclick="loadAdminData(true)">↻ Segarkan</button>
+        <a href="index.html" class="btn-header">← Pintu Guru</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- GERBANG PIN TIM PERPUS -->
+  <main class="container container-wide">
+
+    <div id="statusBanner" class="status-banner status-loading">
+      <span id="statusText">Memuat data...</span>
+      <button id="retryBtn" class="btn btn-sm hidden" onclick="loadAdminData(true)">Coba Lagi</button>
+    </div>
+
+    <section id="adminGate" class="admin-gate">
+      <div style="font-size:38px;margin-bottom:8px;">🔐</div>
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">Khusus Tim Perpustakaan</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+        Masukkan 4 digit PIN Tim Perpus untuk membuka dashboard pantau, pengingat WA, dan Bank Bakat.
+      </p>
+      <input type="password" id="adminPinInput" class="pin-input-big" inputmode="numeric" maxlength="6" placeholder="••••" />
+      <div id="adminPinErr" style="color:var(--red);font-size:13.5px;font-weight:700;min-height:20px;margin-bottom:10px;"></div>
+      <button type="button" id="adminLoginBtn" class="btn btn-primary btn-full" onclick="loginAdmin()">Buka Dashboard Perpus →</button>
+      <div style="margin-top:14px;">
+        <a href="index.html" style="color:var(--muted);font-size:13.5px;font-weight:700;">← Kembali ke Halaman Guru Kelas</a>
+      </div>
+    </section>
+
+    <!-- DASHBOARD TIM PERPUS (TERBUKA SETELAH PIN BENAR) -->
+    <section id="adminDashboard" class="hidden">
+
+      <div class="nav-tabs" style="border-radius:14px;margin-bottom:16px;border:1.5px solid var(--border-soft);">
+        <div class="nav-tabs-inner">
+          <button class="tab-btn active" data-tab="monitor">
+            Pantau 18 Kelas <span class="pill-count pill-red" id="badgeMissing">...</span>
+          </button>
+          <button class="tab-btn" data-tab="jumat">
+            Rundown Jumat <span class="pill-count pill-blue" id="badgeJumat">0</span>
+          </button>
+          <button class="tab-btn" data-tab="bakat">
+            Bank Bakat &amp; Top Pembaca
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: PANTAU 18 KELAS -->
+      <div id="tab-monitor" class="admin-panel">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Sudah Setor Laporan</div>
+            <div class="stat-value" style="color:#16a34a;" id="statDone">0 / 18</div>
+            <div class="stat-sub" id="statPercent">0% keterlaksanaan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Belum Laporan</div>
+            <div class="stat-value" style="color:var(--red);" id="statMissing">18 Kelas</div>
+            <div class="stat-sub">Perlu diingatkan Kamis sore</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Buku Tamat Minggu Ini</div>
+            <div class="stat-value" style="color:var(--primary);" id="statBooks">0</div>
+            <div class="stat-sub" id="statBooksAll">Total semester: 0 buku</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Perwakilan Tampil Jumat</div>
+            <div class="stat-value" style="color:var(--amber);" id="statReps">0 Siswa</div>
+            <div class="stat-sub">Siap dibagikan ke MC</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 style="font-size:17px;font-weight:800;">Status 18 Kelas (<span id="activePeriodLabel">2027-M1</span>)</h2>
+              <p style="font-size:13px;color:var(--muted);">Klik kotak <b>Hijau</b> untuk melihat foto bukti, detail buku, atau hapus laporan.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-sm filter-btn active" data-filter="all">Semua</button>
+              <button class="btn btn-sm filter-btn" data-filter="missing">Belum Lapor</button>
+              <button class="btn btn-sm filter-btn" data-filter="done">Sudah Lapor</button>
+              <button class="btn btn-sm btn-success" onclick="copyWaReminder()">Salin Pengingat WA</button>
+            </div>
+          </div>
+          <div class="admin-class-grid" id="adminClassGrid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: RUNDOWN JUMAT -->
+      <div id="tab-jumat" class="admin-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 style="font-size:17px;font-weight:800;">Rundown Tampil Kerohanian Jumat (<span id="jumatPeriodLabel">2027-M1</span>)</h2>
+              <p style="font-size:13px;color:var(--muted);">Otomatis tersusun dari laporan hari Kamis tiap kelas.</p>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="copyJumatList()">Salin Daftar untuk MC</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">No</th>
+                  <th style="width:85px;">Kelas</th>
+                  <th>Nama Siswa</th>
+                  <th>Jenis Tampilan</th>
+                  <th>Judul Karya / Buku</th>
+                </tr>
+              </thead>
+              <tbody id="jumatTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BANK BAKAT & TOP PEMBACA -->
+      <div id="tab-bakat" class="admin-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 style="font-size:17px;font-weight:800;">Bank Bibit Lomba (Kecamatan / Kota)</h2>
+              <p style="font-size:13px;color:var(--muted);">Filter lintas minggu untuk langsung menemukan calon wakil lomba.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <select id="bakatScope" class="btn btn-sm">
+                <option value="all">Semua Minggu (Akumulasi)</option>
+                <option value="week">Hanya Periode Aktif</option>
+              </select>
+              <select id="talentFilter" class="btn btn-sm">
+                <option value="ALL">Semua Bidang</option>
+                <option value="LOMBA">★ Khusus Rekomendasi Lomba</option>
+                <option value="Mendongeng">Mendongeng</option>
+                <option value="Baca Puisi">Baca Puisi</option>
+                <option value="Menceritakan Kembali">Menceritakan Kembali</option>
+                <option value="Pidato / Ceramah">Pidato / Ceramah</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+              <button class="btn btn-sm" onclick="exportTalentsCsv()">Unduh CSV Bakat</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Periode</th>
+                  <th>Kelas</th>
+                  <th>Nama Siswa</th>
+                  <th>Bidang</th>
+                  <th>Penilaian Guru</th>
+                  <th>Catatan</th>
+                </tr>
+              </thead>
+              <tbody id="talentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 style="font-size:17px;font-weight:800;">Top Pembaca (Calon Duta Baca)</h2>
+              <p style="font-size:13px;color:var(--muted);">Dihitung otomatis dari jumlah buku tamat terbanyak.</p>
+            </div>
+          </div>
+          <div class="top-readers-grid" id="topReadersGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 style="font-size:17px;font-weight:800;">Log Buku Tamat Per Siswa</h2>
+              <p style="font-size:13px;color:var(--muted);">Riwayat buku yang sudah ditamatkan siswa.</p>
+            </div>
+            <input type="text" id="bookSearch" class="input-lg" style="min-height:38px;width:240px;font-size:13.5px;" placeholder="Cari siswa / kelas / judul..." />
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Periode</th>
+                  <th>Kelas</th>
+                  <th>Nama Siswa</th>
+                  <th>Judul Buku</th>
+                </tr>
+              </thead>
+              <tbody id="booksTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        <button class="btn btn-sm" onclick="logoutAdmin()">🔒 Kunci Kembali Ruang Perpus</button>
+      </footer>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL DETAIL LAPORAN -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Detail Laporan</h3>
+        <button class="close-btn" onclick="closeDetailModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="perpus.js"></script>
+</body>
+</html>
