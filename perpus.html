@@ -17,14 +17,35 @@
 
   <div class="sync-awan-card">
     <div class="sync-awan-stage" aria-hidden="true">
-      <span class="sync-awan-spark s1">✦</span>
-      <span class="sync-awan-spark s2">★</span>
-      <span class="sync-awan-spark s3">✦</span>
+      <!-- Sinar lembut penghubung buku ke awan -->
+      <div class="sync-awan-beam"></div>
 
-      <svg class="sync-awan-base" viewBox="0 0 220 90" fill="none">
-        <path d="M44 74H176C193.673 74 208 60.5685 208 44C208 28.4315 195.3 15.65 179.2 14.15C173.4 5.65 163.5 0 152.2 0C141.6 0 132.2 5.05 126.3 12.85C121.6 9.8 115.9 8 109.8 8C95.4 8 83.4 18.2 80.7 31.8C76.7 29.9 72.1 28.8 67.3 28.8C50.7 28.8 37.2 41.2 35.4 57.1C24.8 58.6 16.5 65.4 16.5 74H44Z" fill="#FFFFFF"/>
-      </svg>
+      <!-- Awan penerima di atas -->
+      <div class="sync-awan-target">
+        <div class="sync-awan-aura"></div>
+        <svg viewBox="0 0 180 96" fill="none">
+          <defs>
+            <linearGradient id="awanGrad" x1="90" y1="8" x2="90" y2="86" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#E0F2FE"/>
+            </linearGradient>
+          </defs>
+          <path d="M46 82H138C155.121 82 169 68.569 169 52C169 36.8 157.3 24.3 142.3 22.3C137 11.4 125.8 4 112.8 4C99.5 4 88 11.8 82.8 23.1C78.8 21.1 74.3 20 69.5 20C54.3 20 41.8 31.3 39.8 46C27.5 47.4 18 57.6 18 70C18 76.6 23.4 82 30 82H46Z" fill="url(#awanGrad)" stroke="#93C5FD" stroke-width="3"/>
+        </svg>
+      </div>
 
+      <!-- 6 Bintang meluncur dari buku ke awan -->
+      <div class="sync-awan-stream">
+        <span class="sync-awan-star st1"><svg viewBox="0 0 24 24"><path fill="#F59E0B" d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6-5.1-4.4 6.7-.6z"/></svg></span>
+        <span class="sync-awan-star st2"><svg viewBox="0 0 24 24"><path fill="#38BDF8" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg></span>
+        <span class="sync-awan-star st3"><svg viewBox="0 0 24 24"><path fill="#FBBF24" d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6-5.1-4.4 6.7-.6z"/></svg></span>
+        <span class="sync-awan-star st4"><svg viewBox="0 0 24 24"><path fill="#2563EB" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg></span>
+        <span class="sync-awan-star st5"><svg viewBox="0 0 24 24"><path fill="#F59E0B" d="M12 2l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6-5.1-4.4 6.7-.6z"/></svg></span>
+        <span class="sync-awan-star st6"><svg viewBox="0 0 24 24"><path fill="#38BDF8" d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg></span>
+      </div>
+
+      <!-- Buku terbuka di bawah -->
+      <div class="sync-awan-shadow"></div>
       <div class="sync-awan-book">
         <div class="book-cover-left"></div>
         <div class="book-cover-right"></div>
