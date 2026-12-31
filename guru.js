@@ -203,25 +203,6 @@ async function loadData(notify = false) {
   }
 }
 
-  try {
-    const res = await fetch(CFG.API_URL + "?t=" + Date.now(), { method: "GET", redirect: "follow" });
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || "Gagal membaca spreadsheet.");
-
-    appState = { loaded: true, ...json.data };
-    syncPeriodSelect();
-    renderHome();
-    setBanner(null);
-
-    if (notify) showToast("Data terbaru berhasil dimuat!");
-  } catch (err) {
-    setBanner("error", "Belum bisa tersambung: " + err.message, true);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "↻ Muat Ulang";
-  }
-}
-
 function syncPeriodSelect() {
   const sel = document.getElementById("weekSelector");
   const prev = sel.value;
@@ -770,6 +751,12 @@ async function submitReport() {
 
   btn.disabled = true;
   btn.textContent = formDraft.photoBase64 ? "Mengunggah foto & menyimpan..." : "Menyimpan laporan...";
+  window.SyncAwan?.show(
+    "Mengirim Laporan...",
+    formDraft.photoBase64
+      ? "Mengunggah foto bukti & menyimpan ke Spreadsheet..."
+      : "Menyimpan laporan kelas ke Spreadsheet..."
+  );
 
   try {
     const res = await postToGas(payload);
@@ -795,6 +782,7 @@ async function submitReport() {
   } finally {
     btn.disabled = false;
     btn.textContent = "✓ Kirim Laporan Sekarang";
+    window.SyncAwan?.hide();
   }
 }
 
